@@ -117,7 +117,7 @@ export async function collectFindings(targetDir) {
  */
 export async function runTargetTests(targetDir) {
   return new Promise((resolve) => {
-    execFile('node', ['--test'], { cwd: targetDir, timeout: 60000 }, (err, stdout, stderr) => {
+    execFile(process.execPath, ['--test'], { cwd: targetDir, timeout: 60000 }, (err, stdout, stderr) => {
       const combined = (stdout + stderr).slice(-500);
       resolve({ ok: !err, output: combined });
     });
